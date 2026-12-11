@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0a1f">
+<title>خانواده — CLASH OF MAZIAR</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pages.css">
+<script src="pages.js"></script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="game.html"><img src="icons/icon-192.png" alt="CLASH OF MAZIAR"><span>CLASH OF <b>MAZIAR</b></span></a>
+  <nav>
+    <a href="game.html">🎮 بازی</a>
+    <a href="about.html">👤 درباره من</a>
+    <a href="howto.html">📜 آموزش</a>
+    <a href="family.html" class="on">🎴 خانواده</a>
+  </nav>
+</header>
+<script>CM.guard()</script>
+<main>
+  <h1>کارت‌های خانواده</h1><p class="lead">همه‌ی شخصیت‌ها و لول‌هاشون؛ از قوی به ضعیف</p>
+  <div class="card-box" id="top"></div>
+  <div id="lists"></div>
+  <div class="cta"><a class="btn" href="game.html">شروع بازی ⚔️</a></div>
+</main>
+<footer>ساخته‌شده با ❤️ توسط مازیار · CLASH OF MAZIAR · <a href="#" id="lo">خروج از حساب</a></footer>
+<script>document.getElementById('lo').onclick=e=>{e.preventDefault();CM.logout();location.href='welcome.html'}</script>
+<script src="cards.js"></script>
+<script>
+(()=>{const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const R={legendary:['LEGENDARY','#ffd24a','👑'],epic:['EPIC','#d58aff','💎'],rare:['RARE','#ffa24d','🟢']};
+const E=['jpg','jpeg','png','webp','avif','gif'];
+function img(av,id){let i=0;(function t(){if(i>=E.length)return;const u='images/'+id+'.'+E[i++],m=new Image();m.onload=()=>{av.style.backgroundImage='url('+u+')';av.textContent=''};m.onerror=t;m.src=u})()}
+const all=[...CARDS].sort((a,b)=>({legendary:3,epic:2,rare:1}[b.rarity]-{legendary:3,epic:2,rare:1}[a.rarity])||b.level-a.level);
+const row=(c,k)=>{const d=document.createElement('div');d.className='row';d.style.setProperty('--c',R[c.rarity][1]);
+d.innerHTML='<div class="av">'+[...c.name][0]+'</div><span class="nm">'+(k?fa(k)+'. ':'')+c.name+'</span><span class="badge b-'+c.rarity+'">'+R[c.rarity][0]+'</span><span class="lv">'+fa(c.level)+'</span>';
+img(d.firstChild,c.id);return d};
+const top=document.getElementById('top');top.innerHTML='<h2 style="margin-top:0">🏆 ۵ کارت قوی</h2>';
+all.slice(0,5).forEach((c,i)=>top.append(row(c,i+1)));
+const L=document.getElementById('lists');
+['legendary','epic','rare'].forEach(r=>{const l=CARDS.filter(c=>c.rarity===r).sort((a,b)=>b.level-a.level);
+const b=document.createElement('div');b.innerHTML='<h2>'+R[r][2]+' <span dir="ltr">'+R[r][0]+'</span> <small style="color:#9d93d6;font-size:14px">'+fa(l.length)+' کارت</small></h2>';
+const bx=document.createElement('div');bx.className='card-box';l.forEach(c=>bx.append(row(c)));b.append(bx);L.append(b)});})();
+</script></body></html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0a1f">
+<title>درباره من — CLASH OF MAZIAR</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pages.css">
+<script src="pages.js"></script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="game.html"><img src="icons/icon-192.png" alt="CLASH OF MAZIAR"><span>CLASH OF <b>MAZIAR</b></span></a>
+  <nav>
+    <a href="game.html">🎮 بازی</a>
+    <a href="about.html" class="on">👤 درباره من</a>
+    <a href="howto.html">📜 آموزش</a>
+    <a href="family.html">🎴 خانواده</a>
+  </nav>
+</header>
+<script>CM.guard()</script>
+<main>
+  <div class="hero">
+    <img src="icons/icon-512.png" alt="">
+    <div><h1>درباره‌ی من</h1><p class="lead">سلام! من مازیارم؛ سازنده‌ی این بازی و پادشاه این میدان 👑</p></div>
+  </div>
+  <div class="card-box"><p>
+    <!-- این متن رو هر وقت خواستی عوض کن -->
+    این بازی رو ساختم تا توی دورهمی‌های خانوادگی، به‌جای دعوا سر کنترل تلویزیون، کارت‌های اعضای فامیل با هم بجنگن!
+    هر کدوم از اعضای خانواده یه کارت دارن با لول و سبک مخصوص خودشون — از LEGENDARY تا RARE.
+    اگه کارتت اینجا کمیابه، ناراحت نشو؛ شاید فقط مهربون‌تری 😄
+  </p></div>
+  <h2>چند نکته</h2>
+  <div class="grid">
+    <div class="card-box"><span class="em">🎮</span><b>کاملاً آفلاین</b>بعد از اولین بار، بدون اینترنت هم بازی می‌شه.</div>
+    <div class="card-box"><span class="em">👨‍👩‍👧</span><b>دو نفره</b>یک گوشی، دو بازیکن، کلی خنده.</div>
+    <div class="card-box"><span class="em">📱</span><b>روی گوشی نصب می‌شه</b>از منوی مرورگر «افزودن به صفحه اصلی» رو بزن.</div>
+    <div class="card-box"><span class="em">🔥</span><b>کارت بازنده می‌سوزه</b>و این هیجانش رو چند برابر می‌کنه!</div>
+  </div>
+  <div class="cta"><a class="btn" href="game.html">شروع بازی ⚔️</a><a class="btn alt" href="family.html">دیدن کارت‌ها 🎴</a></div>
+</main>
+<footer>ساخته‌شده با ❤️ توسط مازیار · CLASH OF MAZIAR · <a href="#" id="lo">خروج از حساب</a></footer>
+<script>document.getElementById('lo').onclick=e=>{e.preventDefault();CM.logout();location.href='welcome.html'}</script>
+</body></html>

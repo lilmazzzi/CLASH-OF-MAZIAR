@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0b0a1f">
+<title>CLASH OF MAZIAR</title>
+<script>if(!localStorage.getItem('cm_session'))location.replace('welcome.html')</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CLASH OF MAZIAR">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+
+<!-- فیلتر لبه‌ی ناهموار برای سوختن کارت -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="3" result="n">
+      <animate attributeName="seed" values="1;4;7;2;9;5" dur=".5s" repeatCount="indefinite" calcMode="discrete"/>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<div id="app">
+
+  <!-- ═════════ منوی اصلی ═════════ -->
+  <section id="menu" class="screen active">
+    <a class="menu-ic" href="about.html" title="درباره من"><img src="icons/icon-192.png" alt="CLASH OF MAZIAR"></a>
+    <div class="menu-fan" id="menuFan"></div>
+
+    <h1 class="logo" dir="ltr"><span>CLASH OF</span><b>MAZIAR</b></h1>
+    <p class="tag">دوئل کارت‌های دو نفره</p>
+
+    <div class="modes">
+      <button class="mode on" data-act="tab-off"><b>📱 آفلاین</b><small>یک گوشی، مخفیانه</small></button>
+      <button class="mode" data-act="tab-on"><b>🌐 آنلاین</b><small>دو گوشی با کد</small></button>
+      <button class="mode" data-act="tab-bot"><b>🤖 کامپیوتر</b><small>تک‌نفره</small></button>
+    </div>
+    <div class="pane" id="paneOff">
+    <div class="names">
+      <label class="nm p0"><span>بازیکن اول</span>
+        <input id="n0" maxlength="14" placeholder="بازیکن ۱" autocomplete="off">
+      </label>
+      <label class="nm p1"><span>بازیکن دوم</span>
+        <input id="n1" maxlength="14" placeholder="بازیکن ۲" autocomplete="off">
+      </label>
+    </div>
+
+    <button class="btn big pulse" data-act="start">شروع بازی ⚔️</button>
+    </div>
+    <div class="pane" id="paneOn" hidden>
+      <div class="names"><label class="nm p0"><span>اسم تو</span><input id="myName" maxlength="14" placeholder="اسمت" autocomplete="off"></label></div>
+      <button class="btn big" data-act="host">ساخت اتاق 🏠</button>
+      <div class="joinrow"><input id="code" inputmode="numeric" maxlength="5" placeholder="کد ۵ رقمی" autocomplete="off"><button class="btn alt" data-act="join">ورود</button></div>
+      <p class="net" id="netMsg" role="status"></p>
+    </div>
+    <div class="pane" id="paneBot" hidden>
+      <div class="names"><label class="nm p0"><span>اسم تو</span><input id="botName" maxlength="14" placeholder="اسمت" autocomplete="off"></label></div>
+      <div class="joinrow"><button class="btn big" data-act="bot-easy">آسان 🙂</button><button class="btn violet big" data-act="bot-hard">سخت 😈</button></div>
+    </div>
+
+    <div class="menu-row">
+      <button class="btn alt" data-act="gallery"><i>🎴</i> شخصیت‌ها</button>
+      <button class="btn violet" data-act="guide"><i>📜</i> راهنما</button>
+    </div>
+
+    <nav class="menu-links">
+      <a href="about.html">👤 درباره من</a><a href="howto.html">📜 آموزش</a><a href="family.html">🎴 خانواده</a>
+    </nav>
+    <div class="who">سلام <b id="whoName"></b> 👋 · <a href="#" id="logout">خروج از حساب</a></div>
+
+    <div class="tools">
+      <button class="tbtn" data-act="sfx" title="افکت‌های صوتی">🔊</button>
+      <button class="tbtn" data-act="music" title="موسیقی">🎵</button>
+      <button class="tbtn exit" data-act="exit" title="خروج">✕</button>
+    </div>
+  </section>
+
+  <!-- ═════════ صفحه‌ی بازی ═════════ -->
+  <section id="game" class="screen">
+    <header class="hud">
+      <div class="pl p0">
+        <div class="pname" id="nm0"></div>
+        <div class="pips" id="pips0"></div>
+        <div class="tscore" id="ts0">۰</div>
+      </div>
+
+      <div class="mid">
+        <div class="lab" id="roundLab"></div>
+        <div class="sub" id="turnLab"></div>
+        <div class="tools">
+          <button class="tbtn" data-act="sfx" title="افکت‌های صوتی">🔊</button>
+          <button class="tbtn" data-act="music" title="موسیقی">🎵</button>
+          <button class="tbtn exit" data-act="exit" title="خروج">✕</button>
+        </div>
+      </div>
+
+      <div class="pl p1">
+        <div class="pname" id="nm1"></div>
+        <div class="pips" id="pips1"></div>
+        <div class="tscore" id="ts1">۰</div>
+      </div>
+    </header>
+
+    <main class="arena" id="arena">
+      <div class="slot s0" id="slot0">
+        <div class="sname" id="sn0"></div>
+        <div class="holder" id="holder0"><div class="ghost"></div></div>
+      </div>
+
+      <div class="vs" id="vs">VS</div>
+
+      <div class="slot s1" id="slot1">
+        <div class="sname" id="sn1"></div>
+        <div class="holder" id="holder1"><div class="ghost"></div></div>
+      </div>
+    </main>
+
+    <footer class="hand-zone" id="handZone"></footer>
+  </section>
+
+  <!-- ═════════ گالری شخصیت‌ها ═════════ -->
+  <section id="gallery" class="screen">
+    <header class="ghead">
+      <button class="btn alt small back" data-act="gback"><i>➜</i> بازگشت</button>
+      <h2>🎴 شخصیت‌ها</h2>
+      <div class="gtabs">
+        <button class="gtab on" data-act="gfilter" data-f="all">همه</button>
+        <button class="gtab" data-act="gfilter" data-f="legendary">👑 LEGENDARY</button>
+        <button class="gtab" data-act="gfilter" data-f="epic">💎 EPIC</button>
+        <button class="gtab" data-act="gfilter" data-f="rare">🟢 RARE</button>
+      </div>
+    </header>
+    <div class="gbody" id="gGrid"></div>
+    <div class="ghint">روی هر کارت بزن تا اطلاعاتش رو ببینی ✨</div>
+  </section>
+
+</div>
+
+<div id="overlay" class="overlay"></div>
+<div id="dlg" class="overlay dlg"></div>
+<div id="flash"></div>
+<canvas id="fx"></canvas>
+
+<script src="cards.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
+<script src="online.js"></script>
+<script src="game.js"></script>
+<script src="pages.js"></script>
+<script>
+(()=>{const u=CM.user();if(!u)return;document.getElementById('whoName').textContent=u;
+const n0=document.getElementById('n0');if(!n0.value)n0.value=u;
+document.getElementById('myName').value=u;document.getElementById('botName').value=u;
+document.getElementById('logout').onclick=e=>{e.preventDefault();CM.logout();location.href='welcome.html'}})();
+</script>
+</body>
+</html>

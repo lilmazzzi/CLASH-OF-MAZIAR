@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0a1f">
+<title>خوش آمدی — CLASH OF MAZIAR</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{font-family:'Vazirmatn',Tahoma,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#07061a;color:#fff}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(1000px 700px at 50% 0,#3a2a9a88,transparent 65%),radial-gradient(800px 600px at 50% 110%,#7a1f6a66,transparent 60%),linear-gradient(#0b0a1f,#150f3a)}
+.stage{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;
+  padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom))}
+.stage img.ic{width:clamp(84px,24vw,130px);border-radius:26px;box-shadow:0 0 40px #8a5cffaa;animation:fl 4s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-7px)}}
+.hint{font-weight:900;font-size:clamp(17px,5vw,26px);color:#ffd24a;text-align:center;min-height:2.2em;text-shadow:0 0 18px #ffb12e66}
+.hint::after{content:'|';animation:bl .8s steps(1) infinite}.hint.done::after{content:''}
+@keyframes bl{50%{opacity:0}}
+form{width:min(92vw,380px);display:flex;flex-direction:column;gap:12px;opacity:0;transform:translateY(16px);transition:.7s .9s}
+.open form{opacity:1;transform:none}
+label{display:flex;flex-direction:column;gap:5px;font-weight:800;font-size:13px;color:#cdbbff}
+input{font:inherit;font-weight:800;font-size:16px;color:#fff;text-align:center;width:100%;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.2);border-radius:14px;padding:.7em .5em;outline:none;transition:.2s}
+input:focus{border-color:#ffd24a;box-shadow:0 0 18px #ffd24a55}
+.btn{font:inherit;font-weight:900;cursor:pointer;color:#3b2300;text-shadow:0 1px 0 rgba(255,255,255,.55);background:linear-gradient(#ffe46e,#ffb81f);border:0;border-bottom:5px solid #b87400;border-radius:16px;padding:.7em 1.5em;font-size:19px;box-shadow:0 8px 20px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.65);transition:.1s}
+.btn:active{transform:translateY(3px);border-bottom-width:2px}.btn:disabled{filter:grayscale(1) brightness(.7)}
+.btn.alt{color:#fff;background:linear-gradient(#5ab6ff,#2a6fe0);border-bottom-color:#17408f;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.err{color:#ff7b8c;font-weight:800;min-height:1.6em;text-align:center;font-size:14px}
+form.shake{animation:sh .4s}@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+/* پرده */
+.curtain{position:fixed;top:0;bottom:0;width:51%;z-index:20;pointer-events:none;
+  background:repeating-linear-gradient(90deg,#7a0a1c 0,#c8182f 7%,#8d1023 14%,#5a0614 20%,#a30f26 27%);
+  box-shadow:inset 0 0 60px rgba(0,0,0,.65);transition:transform 2.2s cubic-bezier(.65,.02,.2,1)}
+.curtain.l{left:0;transform-origin:left;border-right:5px solid #ffd24a}
+.curtain.r{right:0;transform-origin:right;border-left:5px solid #ffd24a}
+.open .curtain.l{transform:translateX(-102%) scaleX(.6)}
+.open .curtain.r{transform:translateX(102%) scaleX(.6)}
+.valance{position:fixed;top:0;left:0;right:0;height:clamp(34px,8vh,64px);z-index:21;pointer-events:none;
+  background:linear-gradient(#5a0614,#a30f26);border-bottom:5px solid #ffd24a;box-shadow:0 8px 20px rgba(0,0,0,.6)}
+/* خوش‌آمد */
+.greet{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(7,6,26,.92);opacity:0;visibility:hidden;transition:.6s;text-align:center;padding:20px}
+.greet.show{opacity:1;visibility:visible}
+.greet h2{font-size:clamp(20px,6vw,34px);color:#cdbbff}
+.greet h1{font-size:clamp(40px,14vw,92px);font-weight:900;line-height:1.2;max-width:94vw;word-break:break-word;background:linear-gradient(180deg,#fff7c2,#ffd24a 45%,#ff9a1f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #7a3b00) drop-shadow(0 0 26px #ffb12e88);transform:scale(.4);transition:transform .8s cubic-bezier(.2,1.6,.4,1) .2s}
+.greet.show h1{transform:scale(1)}
+.greet p{color:#cfc6ff;font-weight:700}
+canvas#cf{position:fixed;inset:0;z-index:31;pointer-events:none;width:100%;height:100%}
+@media (max-height:520px){.stage img.ic{display:none}.stage{gap:8px}}
+@media (prefers-reduced-motion:reduce){.curtain{transition-duration:.01s}*{animation:none!important}}
+</style>
+<script src="pages.js"></script>
+</head>
+<body>
+<div class="curtain l"></div><div class="curtain r"></div><div class="valance"></div>
+<div class="stage" id="stage">
+  <img class="ic" src="icons/icon-512.png" alt="CLASH OF MAZIAR">
+  <div class="hint" id="hint"></div>
+  <form id="f" autocomplete="off">
+    <label>نام کاربری<input id="u" maxlength="16" autocomplete="username" placeholder="مثلاً مازیار"></label>
+    <label>رمز عبور<input id="p" type="password" maxlength="32" autocomplete="current-password" placeholder="••••••"></label>
+    <div class="err" id="e"></div>
+    <button class="btn" id="go" type="submit">ورود ⚔️</button>
+    <button class="btn alt" id="cont" type="button" hidden></button>
+  </form>
+</div>
+<div class="greet" id="greet"><h2>خوش آمدی</h2><h1 id="gn"></h1><p>در حال ورود به میدان نبرد…</p></div>
+<canvas id="cf"></canvas>
+<script>
+const $=id=>document.getElementById(id), fa=n=>n;
+const msg='نام کاربری و رمز عبورت رو بزن';
+function type(){let i=0;const h=$('hint');const t=setInterval(()=>{h.textContent=msg.slice(0,++i);if(i>=msg.length){clearInterval(t);h.classList.add('done')}},55)}
+addEventListener('load',()=>setTimeout(()=>{document.body.classList.add('open');CMM.stinger('curtain');setTimeout(type,1400)},500));
+const cur=CM.user();
+if(cur){const c=$('cont');c.hidden=false;c.textContent='ادامه به‌عنوان '+cur;c.onclick=()=>greet(cur,false);$('u').value=cur}
+function confetti(){const cv=$('cf'),x=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;
+const P=[...Array(140)].map(()=>({x:Math.random()*cv.width,y:-Math.random()*cv.height,v:2+Math.random()*4,s:5+Math.random()*7,c:['#ffd24a','#ff4d63','#3da5ff','#d58aff','#fff'][Math.random()*5|0],r:Math.random()*6}));
+let t=0;(function f(){x.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.y+=p.v;p.r+=.1;p.x+=Math.sin(p.r);x.fillStyle=p.c;x.fillRect(p.x,p.y,p.s,p.s*.6)});if(t++<260)requestAnimationFrame(f);else x.clearRect(0,0,cv.width,cv.height)})()}
+function greet(name,isNew){$('gn').textContent=name;document.querySelector('#greet h2').textContent=isNew?'حساب ساخته شد! خوش آمدی':'خوش آمدی';
+$('greet').classList.add('show');CMM.stinger('hail');confetti();setTimeout(()=>location.href='game.html',2800)}
+$('f').addEventListener('submit',async e=>{e.preventDefault();$('go').disabled=true;
+const r=await CM.login($('u').value,$('p').value);$('go').disabled=false;
+if(!r.ok){$('e').textContent=r.err;const f=$('f');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');return}
+greet(r.name,r.isNew)});
+</script>
+</body></html>
